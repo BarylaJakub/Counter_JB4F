@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Counter.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25"
+            >
+
+            <Label
+                Text="Licznik"
+                Style="{StaticResource Headline}"
+                SemanticProperties.HeadingLevel="Level1" />
+
+            <Label
+                x:Name="CounterLbl"
+                Text="0"
+                FontSize="48"
+                HorizontalTextAlignment="Center"/>
+
+            <HorizontalStackLayout
+                HorizontalOptions="Center"
+                Spacing="10">
+
+                <Button
+                    x:Name="CounterMinusBtn"
+                    Text="-" 
+                    FontSize="24"
+                    WidthRequest="60"
+                    HeightRequest="60"
+                    Clicked="OnStaticMinusClicked"/>
+
+                <Button 
+                    x:Name="CounterPlusBtn"
+                    Text="+"
+                    FontSize="24"
+                    WidthRequest="60"
+                    HeightRequest="60"
+                    Clicked="OnStaticPlusClicked"/>
+                
+            </HorizontalStackLayout>
+
+            <Label 
+                x:Name="AddCounterLbl"
+                Text="Dodaj nowy licznik"
+                FontSize="28"
+                HorizontalTextAlignment="Center"/>
+            
+            <HorizontalStackLayout 
+                Spacing="10"
+                HorizontalOptions="Center">
+                
+                <Entry 
+                    x:Name="CounterName"
+                   Placeholder="Nazwa licznika"/>
+                <Button 
+                    x:Name="AddCounter"
+                    Text="Dodaj Licznik"
+                    Clicked="OnAddCounterClicked"/>
+                
+            </HorizontalStackLayout>
+
+            <ScrollView>
+                <VerticalStackLayout
+                    x:Name="AddedCounters"
+                    Spacing="10"/>
+            </ScrollView>
+            
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
